@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Daniel Ramos</title>
+<meta name="description" content="Daniel Ramos — PhD candidate in Bioengineering at Stanford, transfer student, and MESA mentor at Foothill College. Research, story, and why mentorship matters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="styles.css">
+<!-- prefetch sibling pages so tab switches feel instant -->
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="resources.html">
+<link rel="prefetch" href="office-hours.html">
+<link rel="prefetch" href="contact.html">
+<style>
+  .about-hero{display:grid;grid-template-columns:1fr .8fr;gap:clamp(32px,5vw,60px);align-items:end;
+    padding-block:clamp(44px,6vw,76px) clamp(36px,5vw,56px);}
+  .about-hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:20px;}
+  .about-portrait{position:relative;}
+  .about-portrait .ph{aspect-ratio:4/5;}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+
+  .bio{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);}
+  .bio p{font-size:17.5px;color:var(--ink-soft);margin:0 0 18px;}
+  .bio p:last-child{margin-bottom:0;}
+  .bio .first::first-letter{font-family:"Newsreader",serif;font-size:62px;float:left;line-height:.78;
+    padding:6px 10px 0 0;color:var(--clay);}
+
+  .focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .focus{padding:30px 28px;}
+  .focus .fi{width:46px;height:46px;border-radius:12px;background:var(--clay-tint);color:var(--clay-deep);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+  .focus h4{font-size:19px;font-weight:600;margin-bottom:9px;}
+  .focus p{color:var(--muted);font-size:14.5px;margin:0;line-height:1.55;}
+
+  .pubs{display:grid;gap:0;}
+  .pub{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:baseline;
+    padding:22px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;}
+  .pub:hover .pub-title{color:var(--clay);}
+  .pub .yr{font-family:ui-monospace,monospace;font-size:13px;color:var(--clay);}
+  .pub-title{font-size:17px;font-weight:600;transition:color .15s;}
+  .pub .venue{font-size:14px;color:var(--muted);margin-top:4px;}
+  .pub .tag{font-size:12.5px;color:var(--muted);white-space:nowrap;}
+
+  .mentor{background:#fff;border-block:1px solid var(--line);}
+  .mentor-inner{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(32px,5vw,60px);align-items:center;}
+  .mentor .ph{aspect-ratio:5/4;}
+  .mentor h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(28px,4vw,40px);margin-bottom:18px;}
+  .mentor p{color:var(--ink-soft);font-size:17.5px;margin:0 0 16px;}
+
+  .timeline{position:relative;padding-left:30px;}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line);}
+  .tl-item{position:relative;padding:0 0 30px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:"";position:absolute;left:-30px;top:5px;width:14px;height:14px;border-radius:50%;
+    background:var(--cream);border:3px solid var(--clay);}
+  .tl-yr{font-family:ui-monospace,monospace;font-size:13px;color:var(--clay);font-weight:600;}
+  .tl-item h4{font-size:18px;font-weight:600;margin:4px 0 6px;}
+  .tl-item p{color:var(--muted);font-size:15px;margin:0;}
+
+  .cta{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;}
+  .cta h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(30px,4.4vw,44px);line-height:1.08;max-width:13em;}
+  .cta h2 em{font-style:italic;color:var(--clay);}
+
+  @media (max-width:860px){
+    .about-hero{grid-template-columns:1fr;}
+    .about-portrait{max-width:380px;order:-1;}
+    .bio{grid-template-columns:1fr;}
+    .focus-grid{grid-template-columns:1fr;}
+    .mentor-inner{grid-template-columns:1fr;}
+    .pub{grid-template-columns:auto 1fr;}
+    .pub .tag{display:none;}
+    .cta{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav-inner" aria-label="Primary">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">D</span>
+      <span><span class="brand-name">Daniel Ramos</span><span class="brand-sub">Bioengineering · Mentorship</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About me</a>
+      <a href="resources.html">Student Resources</a>
+      <a href="office-hours.html">Q&amp;A</a>
+      <a href="contact.html">Get Help</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="wrap about-hero">
+    <div>
+      <p class="eyebrow">About</p>
+      <h1 class="display">I'm Daniel — a scientist who never forgot how he got here.</h1>
+      <p class="lede">PhD candidate in Bioengineering at Stanford, former community college transfer student, and a mentor at Foothill College's MESA program. I split my life between the lab and the people coming up behind me.</p>
+      <div class="facts">
+        <span class="chip">Stanford Bioengineering</span>
+        <span class="chip">Foothill MESA Mentor</span>
+        <span class="chip outline">Transfer student, '19</span>
+      </div>
+    </div>
+    <div class="about-portrait">
+      <div class="ph"><span>portrait</span></div>
+    </div>
+  </section>
+
+  <!-- BIO -->
+  <section class="wrap section" style="padding-top:clamp(8px,2vw,24px)">
+    <div class="bio">
+      <div>
+        <p class="first">I didn't grow up planning to be a bioengineer. I started at a community college, working part-time, with no map for how any of this worked — what a CV was, how research positions happened, who to even ask. I figured a lot of it out late, and the hard way.</p>
+        <p>What changed everything was one mentor who treated my questions as worth answering. That's the experience I try to recreate for every student I work with now.</p>
+      </div>
+      <div>
+        <p>Today I research at Stanford, building engineering tools to understand how living systems behave. But I keep one foot firmly in the community college world — because talent is everywhere, and access isn't.</p>
+        <p>This site is my attempt to make the hidden rules visible: the templates, the timelines, the honest advice. Free, for anyone who needs it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="wrap section" id="research" style="scroll-margin-top:90px;">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">The Research</p>
+        <h2 class="serif">Engineering tools to ask better biological questions.</h2>
+        <p>My work at Stanford sits where bioengineering meets human health — designing systems that let us observe and manipulate cells with more precision than was possible before.</p>
+      </div>
+    </div>
+    <div class="focus-grid">
+      <div class="focus card hover-lift">
+        <span class="fi"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="3"/><path d="M11 2v3M11 17v3M2 11h3M17 11h3M4.6 4.6l2.1 2.1M15.3 15.3l2.1 2.1M17.4 4.6l-2.1 2.1M6.7 15.3l-2.1 2.1"/></svg></span>
+        <h4>Tissue Engineering</h4>
+        <p>Building scaffolds and micro-environments where cells grow the way they would in the body.</p>
+      </div>
+      <div class="focus card hover-lift">
+        <span class="fi"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h14M4 18h14M7 4v5l-3 9M15 4v5l3 9"/></svg></span>
+        <h4>Microfluidics</h4>
+        <p>Designing chip-scale devices that move and test tiny volumes — a lab that fits on your thumb.</p>
+      </div>
+      <div class="focus card hover-lift">
+        <span class="fi"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l5-6 4 3 7-8"/><path d="M3 3v16h16"/></svg></span>
+        <h4>Quantitative Biology</h4>
+        <p>Turning microscope images into data, and data into a clearer picture of how cells decide.</p>
+      </div>
+    </div>
+
+    <h3 class="serif" style="font-weight:500;font-size:26px;margin:clamp(40px,5vw,56px) 0 4px;">Selected work</h3>
+    <div class="pubs">
+      <a class="pub" href="#">
+        <span class="yr">2025</span>
+        <span><span class="pub-title">A microfluidic platform for single-cell mechanical profiling</span><span class="venue">Nature Bioengineering (placeholder) · Ramos D., et al.</span></span>
+        <span class="tag">First author</span>
+      </a>
+      <a class="pub" href="#">
+        <span class="yr">2024</span>
+        <span><span class="pub-title">Scaffold geometry shapes collective cell migration</span><span class="venue">Biomaterials (placeholder) · Ramos D., et al.</span></span>
+        <span class="tag">First author</span>
+      </a>
+      <a class="pub" href="#">
+        <span class="yr">2023</span>
+        <span><span class="pub-title">Image-based readouts for high-throughput tissue assays</span><span class="venue">Lab on a Chip (placeholder) · co-author</span></span>
+        <span class="tag">Co-author</span>
+      </a>
+    </div>
+    <div style="margin-top:26px;"><a href="#" class="textlink clay">Full publication list on Google Scholar <span class="arr">→</span></a></div>
+  </section>
+
+  <!-- MENTORSHIP -->
+  <section class="mentor">
+    <div class="wrap section mentor-inner">
+      <div class="ph"><span>MESA / students</span></div>
+      <div>
+        <p class="eyebrow">Why I mentor</p>
+        <h2>The ladder only matters if you reach back down.</h2>
+        <p>At Foothill College's MESA program, I work with students who are exactly where I once was — bright, driven, and missing the insider knowledge that makes science feel possible.</p>
+        <p>We work on resumes, scholarship essays, transfer plans, and the confidence to email a professor. None of it is complicated. Most of it just isn't taught.</p>
+        <a href="resources.html" class="textlink clay" style="margin-top:8px;">See the resources I share <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="wrap section">
+    <div class="section-head"><div><p class="eyebrow">The path</p><h2 class="serif">How I got here</h2></div></div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-yr">2017</div><h4>Started at community college</h4><p>Working part-time, taking intro STEM courses, with no clear map of what came next.</p></div>
+      <div class="tl-item"><div class="tl-yr">2018</div><h4>First research position</h4><p>A mentor said yes to a nervous cold email. That lab changed the trajectory entirely.</p></div>
+      <div class="tl-item"><div class="tl-yr">2019</div><h4>Transferred to a four-year program</h4><p>Scholarships, a lot of paperwork, and a transfer roadmap I had to build from scratch.</p></div>
+      <div class="tl-item"><div class="tl-yr">2022</div><h4>Began PhD in Bioengineering at Stanford</h4><p>Researching tissue engineering and microfluidics — and started mentoring at MESA the same year.</p></div>
+      <div class="tl-item"><div class="tl-yr">Now</div><h4>Researcher &amp; mentor</h4><p>Splitting time between the bench and the students coming up behind me. This site is part of that.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mission">
+    <div class="wrap section cta">
+      <h2 class="serif">Working on something? <em>I'd love to help.</em></h2>
+      <a href="contact.html" class="btn btn-primary">Get in touch <span class="arr">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">D</span>
+        <span><span class="brand-name">Daniel Ramos</span><span class="brand-sub">PhD Candidate, Bioengineering · Stanford</span></span>
+      </a>
+      <div class="footcols">
+        <div class="footcol"><h5>Students</h5><a href="resources.html#resume">Resume toolkit</a><a href="resources.html#essays">Scholarship lab</a><a href="resources.html#opportunities">Opportunities</a></div>
+        <div class="footcol"><h5>Site</h5><a href="office-hours.html">Q&amp;A</a><a href="about.html">About</a><a href="about.html#research">Research</a></div>
+        <div class="footcol"><h5>Connect</h5><a href="contact.html">Book 1:1 time</a><a href="contact.html">Email</a><a href="#">Google Scholar</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Daniel Ramos</span><span>Stanford, CA · Foothill College MESA</span></div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

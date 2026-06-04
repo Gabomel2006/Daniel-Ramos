@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Ramos — Bioengineering & Mentorship</title>
+<meta name="description" content="PhD candidate in Bioengineering at Stanford, and MESA mentor at Foothill College. Research, plus free resources for community college students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="styles.css">
+<!-- prefetch sibling pages so tab switches feel instant -->
+<link rel="prefetch" href="about.html">
+<link rel="prefetch" href="resources.html">
+<link rel="prefetch" href="office-hours.html">
+<link rel="prefetch" href="contact.html">
+<style>
+  /* ----- Home-specific layout ----- */
+  .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(32px,5vw,60px);align-items:center;
+    padding-block:clamp(48px,7vw,88px) clamp(40px,6vw,76px);}
+  .hero h1{font-size:clamp(40px,6.2vw,66px);margin-bottom:24px;}
+  .hero .lede{margin-bottom:34px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .portrait{position:relative;}
+  .portrait .ph{aspect-ratio:4/5;}
+  .portrait-card{position:absolute;bottom:-22px;left:-22px;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--r-md);padding:15px 19px;
+    box-shadow:var(--shadow-md);max-width:236px;}
+  .portrait-card .k{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;}
+  .portrait-card .v{font-family:"Newsreader",serif;font-size:17px;margin-top:4px;line-height:1.3;}
+
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .pathcard{padding:38px 36px;cursor:pointer;text-decoration:none;color:inherit;display:block;}
+  .pathnum{font-family:"Newsreader",serif;font-style:italic;font-size:18px;color:var(--clay);}
+  .pathcard h3{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(26px,3.4vw,33px);margin:10px 0 14px;}
+  .pathcard p{color:var(--muted);margin:0 0 22px;}
+
+  .resources{background:#fff;border-block:1px solid var(--line);}
+  .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;}
+  .rcell{background:var(--card);padding:30px 28px;min-height:208px;display:flex;flex-direction:column;
+    text-decoration:none;color:inherit;transition:background .15s;}
+  .rcell:hover{background:#fff;}
+  .ricon{width:44px;height:44px;border-radius:11px;background:var(--clay-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--clay-deep);}
+  .rcell h4{font-size:18.5px;font-weight:600;margin:0 0 8px;}
+  .rcell p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0;flex:1;}
+  .rtag{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--clay);
+    margin-top:16px;font-weight:600;letter-spacing:.04em;}
+
+  .mission{background:var(--clay-tint);}
+  .mission-inner{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,56px);align-items:center;}
+  .mission .quote{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(24px,3.2vw,34px);
+    line-height:1.28;color:var(--ink);letter-spacing:-0.01em;}
+  .mission .quote em{font-style:italic;color:var(--clay-deep);}
+  .mission .big{font-family:"Newsreader",serif;font-size:clamp(72px,12vw,128px);color:var(--clay);
+    line-height:.8;opacity:.28;}
+
+  .cta{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;}
+  .cta h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(32px,4.6vw,46px);
+    line-height:1.08;max-width:13em;}
+  .cta h2 em{font-style:italic;color:var(--clay);}
+
+  /* This week's question teaser */
+  .thisweek{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,4vw,52px);align-items:center;
+    background:var(--ink);border-radius:var(--r-lg);padding:clamp(24px,3.5vw,40px);color:#e7ecf2;}
+  .thisweek .vthumb{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;
+    background:repeating-linear-gradient(45deg,#2b333f 0 13px,#232a35 13px 26px);
+    display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.1);}
+  .thisweek .vthumb .label{font-family:ui-monospace,monospace;font-size:11.5px;color:rgba(255,255,255,.5);}
+  .thisweek .vthumb .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:60px;height:60px;border-radius:50%;background:rgba(255,253,249,.95);
+    display:flex;align-items:center;justify-content:center;transition:transform .16s;}
+  .thisweek .vthumb:hover .play{transform:translate(-50%,-50%) scale(1.07);}
+  .thisweek .vthumb .play svg{margin-left:3px;color:var(--clay);}
+  .thisweek .badge{display:inline-flex;align-items:center;gap:8px;background:var(--clay);color:#fff;
+    font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:6px;}
+  .thisweek .ep{font-family:ui-monospace,monospace;font-size:12.5px;color:rgba(255,255,255,.5);margin:16px 0 0;}
+  .thisweek h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(24px,3.2vw,32px);
+    color:#fff;line-height:1.16;margin:8px 0 12px;}
+  .thisweek p{color:rgba(255,255,255,.66);margin:0 0 24px;}
+  .thisweek .row{display:flex;gap:12px;flex-wrap:wrap;}
+  @media (max-width:860px){.thisweek{grid-template-columns:1fr;}.thisweek .vthumb{order:-1;}}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;}
+    .portrait{max-width:420px;order:-1;}
+    .portrait-card{left:auto;right:14px;}
+    .paths{grid-template-columns:1fr;}
+    .rgrid{grid-template-columns:1fr 1fr;}
+    .mission-inner{grid-template-columns:1fr;}
+    .mission .big{display:none;}
+    .cta{grid-template-columns:1fr;}
+  }
+  @media (max-width:540px){ .rgrid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav-inner" aria-label="Primary">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">D</span>
+      <span>
+        <span class="brand-name">Daniel Ramos</span>
+        <span class="brand-sub">Bioengineering · Mentorship</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="navlinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About me</a>
+      <a href="resources.html">Student Resources</a>
+      <a href="office-hours.html">Q&amp;A</a>
+      <a href="contact.html">Get Help</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="wrap hero">
+    <div class="reveal">
+      <p class="eyebrow">Stanford · Foothill MESA</p>
+      <h1 class="display">Research at the bench.<br>Mentorship in the <em>classroom</em>.</h1>
+      <p class="lede">I'm a PhD candidate in Bioengineering at Stanford — and I spend my other hours helping community college students build resumes, win scholarships, and find their way into science.</p>
+      <div class="hero-ctas">
+        <a href="resources.html" class="btn btn-primary">Explore resources <span class="arr">→</span></a>
+        <a href="about.html#research" class="btn btn-ghost">See my research</a>
+      </div>
+    </div>
+    <div class="portrait reveal" style="animation-delay:.08s">
+      <div class="ph"><span>portrait</span></div>
+      <div class="portrait-card">
+        <div class="k">Currently</div>
+        <div class="v">Tissue engineering &amp; microfluidics @ Stanford</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TWO PATHS -->
+  <section class="wrap section" style="padding-top:clamp(8px,2vw,20px)">
+    <div class="paths">
+      <a class="pathcard card hover-lift" href="about.html#research">
+        <h3>The Research</h3>
+        <p>My work sits at the intersection of bioengineering and human health — building tools that let us ask better questions about how cells behave. Publications, projects, and the lab I call home.</p>
+        <span class="textlink">Read about my work <span class="arr">→</span></span>
+      </a>
+      <a class="pathcard card hover-lift" href="resources.html">
+        <h3>For Students</h3>
+        <p>Everything I wish I'd had as a community college student: resume templates, scholarship essay help, transfer roadmaps, and a real person to ask. All free, all in one place.</p>
+        <span class="textlink">Start here <span class="arr">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- RESOURCES PREVIEW -->
+  <section class="resources">
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <h2 class="serif">The student toolkit</h2>
+          <p>Built from years of mentoring at MESA — and from being a transfer student myself.</p>
+        </div>
+        <a href="resources.html" class="textlink clay">View all <span class="arr">→</span></a>
+      </div>
+      <div class="rgrid">
+        <a class="rcell" href="resources.html#resume">
+          <span class="ricon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="2.5" width="13" height="15" rx="2"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4"/></svg></span>
+          <h4>Resume &amp; CV Toolkit</h4>
+          <p>Templates, real before/after examples, and a checklist tuned for STEM transfer students.</p>
+          <span class="rtag">PDF + Docs</span>
+        </a>
+        <a class="rcell" href="resources.html#essays">
+          <span class="ricon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16.5l1-3.5 8.5-8.5a1.8 1.8 0 0 1 2.5 2.5L7.5 15.5 4 16.5z"/><path d="M12 6.5l2 2"/></svg></span>
+          <h4>Scholarship Essay Lab</h4>
+          <p>Prompts, annotated winning essays, and a draft-feedback workflow that actually moves the needle.</p>
+          <span class="rtag">Guides</span>
+        </a>
+        <a class="rcell" href="resources.html#system">
+          <span class="ricon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.5l6 3v4c0 4-2.7 6.5-6 8-3.3-1.5-6-4-6-8v-4l6-3z"/><path d="M7.5 10l1.8 1.8 3.5-3.6"/></svg></span>
+          <h4>Navigating the System</h4>
+          <p>Transfer roadmaps, financial aid timelines, and how to talk to advisors so they help you.</p>
+          <span class="rtag">Roadmaps</span>
+        </a>
+        <a class="rcell" href="resources.html#opportunities">
+          <span class="ricon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M10 5v5l3 2"/></svg></span>
+          <h4>Opportunities Board</h4>
+          <p>Curated research, REUs, and internships — with deadlines and who to email.</p>
+          <span class="rtag">Updated weekly</span>
+        </a>
+        <a class="rcell" href="contact.html">
+          <span class="ricon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg></span>
+          <h4>Book 1:1 Time</h4>
+          <p>Grab a slot for resume reviews, essay reads, or just figuring out your next move.</p>
+          <span class="rtag">Calendar</span>
+        </a>
+        <a class="rcell" href="resources.html#notes">
+          <span class="ricon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 15V5A1.5 1.5 0 0 1 5 3.5z"/><path d="M6.5 7.5h7M6.5 10.5h7M6.5 13.5h4"/></svg></span>
+          <h4>Notes &amp; Advice</h4>
+          <p>Short, honest posts on getting into research and surviving the grind.</p>
+          <span class="rtag">Blog</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THIS WEEK ON OFFICE HOURS -->
+  <section class="wrap section" style="padding-block:clamp(20px,4vw,48px)">
+    <div class="thisweek">
+      <a class="vthumb" href="office-hours.html" aria-label="Watch this week's video">
+        <span class="label">youtube embed · 16:9</span>
+        <span class="play"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span>
+      </a>
+      <div>
+        <span class="badge">New this week</span>
+        <div class="ep">Office Hours · Episode 12 · 8 min</div>
+        <h2>“How do I email a professor to ask about doing research?”</h2>
+        <p>Every week I answer one real student question on video — short, honest, and practical. This week: the cold email that actually gets a reply.</p>
+        <div class="row">
+          <a href="office-hours.html" class="btn btn-primary">Watch now <span class="arr">→</span></a>
+          <a href="office-hours.html" class="btn btn-light">All episodes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="mission">
+    <div class="wrap section mission-inner">
+      <div class="big serif" aria-hidden="true">&ldquo;</div>
+      <p class="quote">I got into science because someone took the time to show me how the system worked. <em>This is me passing that forward</em> — to every student who was never told the rules.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">D</span>
+        <span>
+          <span class="brand-name">Daniel Ramos</span>
+          <span class="brand-sub">PhD Candidate, Bioengineering · Stanford</span>
+        </span>
+      </a>
+      <div class="footcols">
+        <div class="footcol">
+          <h5>Students</h5>
+          <a href="resources.html#resume">Resume toolkit</a>
+          <a href="resources.html#essays">Scholarship lab</a>
+          <a href="resources.html#opportunities">Opportunities</a>
+        </div>
+        <div class="footcol">
+          <h5>Site</h5>
+          <a href="office-hours.html">Q&amp;A</a>
+          <a href="about.html">About</a>
+          <a href="about.html#research">Research</a>
+          <a href="resources.html#notes">Notes &amp; advice</a>
+        </div>
+        <div class="footcol">
+          <h5>Connect</h5>
+          <a href="contact.html">Book 1:1 time</a>
+          <a href="contact.html">Email</a>
+          <a href="#">Google Scholar</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Daniel Ramos</span>
+      <span>Stanford, CA · Foothill College MESA</span>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

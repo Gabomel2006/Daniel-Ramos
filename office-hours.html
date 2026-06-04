@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office Hours — Weekly Q&amp;A · Daniel Ramos</title>
+<meta name="description" content="One student question, answered on video every week — resumes, scholarships, transfer, research, and the mindset to get through it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="styles.css">
+<!-- prefetch sibling pages so tab switches feel instant -->
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="about.html">
+<link rel="prefetch" href="resources.html">
+<link rel="prefetch" href="contact.html">
+<style>
+  /* ---- video primitives ---- */
+  .video-thumb{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;
+    background:repeating-linear-gradient(45deg,#e7ebf0 0 13px,#dee3ea 13px 26px);
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
+  .video-thumb .label{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#8b94a3;
+    background:rgba(255,253,249,.88);padding:4px 10px;border-radius:6px;}
+  .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:64px;height:64px;border-radius:50%;background:rgba(255,253,249,.94);
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);
+    transition:transform .16s,background .16s;}
+  .play svg{margin-left:3px;color:var(--clay);}
+  .dur{position:absolute;bottom:10px;right:10px;background:rgba(28,24,20,.82);color:#fff;
+    font-family:ui-monospace,monospace;font-size:12px;padding:3px 8px;border-radius:6px;}
+
+  /* ---- featured ---- */
+  .feature{display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(28px,4vw,48px);align-items:center;}
+  .feature .video-thumb{aspect-ratio:16/9;}
+  .feature a.video-thumb:hover .play{transform:translate(-50%,-50%) scale(1.07);background:#fff;}
+  .week-badge{display:inline-flex;align-items:center;gap:8px;background:var(--clay);color:#fff;
+    font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:6px 13px;border-radius:6px;}
+  .week-badge .dot{width:7px;height:7px;border-radius:50%;background:#fff;}
+  .feature .ep{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted);margin:18px 0 8px;}
+  .feature h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(26px,3.6vw,36px);
+    line-height:1.12;margin-bottom:14px;}
+  .feature p{color:var(--muted);margin:0 0 22px;}
+  .feature .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+  .feature .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+
+  /* ---- ask band ---- */
+  .ask{background:var(--clay-tint);}
+  .ask-inner{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,4vw,48px);align-items:center;}
+  .ask h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(26px,3.6vw,36px);
+    margin-bottom:8px;}
+  .ask p{color:var(--ink-soft);margin:0;max-width:36em;}
+  .ask-form{display:flex;gap:10px;flex-wrap:wrap;min-width:min(420px,80vw);}
+  .ask-form input{flex:1;min-width:200px;padding:14px 16px;border:1.5px solid var(--clay-soft);
+    border-radius:6px;background:var(--card);font-family:inherit;font-size:15.5px;color:var(--ink);
+    transition:border-color .15s,box-shadow .15s;}
+  .ask-form input:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px rgba(31,64,97,.16);}
+  .ask-sent{display:none;align-items:center;gap:10px;color:var(--clay-deep);font-weight:600;font-size:16px;}
+  .ask-sent.show{display:flex;}
+
+  /* ---- archive ---- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px;}
+  .filter{padding:8px 16px;border-radius:6px;border:1.5px solid var(--line);background:transparent;
+    font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;
+    transition:all .15s;}
+  .filter:hover{border-color:var(--ink);color:var(--ink);}
+  .filter.active{background:var(--ink);border-color:var(--ink);color:var(--cream);}
+  .ep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .episode{display:flex;flex-direction:column;text-decoration:none;color:inherit;}
+  .episode .video-thumb{margin-bottom:16px;}
+  .episode a.video-thumb .play{width:50px;height:50px;}
+  .episode:hover .play{transform:translate(-50%,-50%) scale(1.08);background:#fff;}
+  .episode .meta{font-family:ui-monospace,monospace;font-size:12px;color:var(--clay);
+    display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .episode h4{font-family:"Newsreader",serif;font-weight:500;font-size:20px;line-height:1.28;margin-bottom:10px;}
+  .episode .foot{margin-top:auto;}
+
+  /* ---- subscribe ---- */
+  .subscribe{background:var(--ink);color:#e7ecf2;border-radius:var(--r-lg);
+    padding:clamp(32px,5vw,56px);display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;}
+  .subscribe h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(26px,3.6vw,38px);
+    color:#fff;margin-bottom:10px;}
+  .subscribe p{color:rgba(255,255,255,.68);margin:0;max-width:34em;}
+  .subscribe .ctas{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-yt{background:#fff;color:var(--ink);}
+  .btn-yt:hover{transform:translateY(-2px);background:#fff;}
+  .btn-outline-light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);}
+  .btn-outline-light:hover{border-color:#fff;}
+
+  @media (max-width:860px){
+    .feature{grid-template-columns:1fr;}
+    .feature .video-thumb{order:-1;}
+    .ask-inner{grid-template-columns:1fr;}
+    .ep-grid{grid-template-columns:1fr 1fr;}
+    .subscribe{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){ .ep-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav-inner" aria-label="Primary">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">D</span>
+      <span><span class="brand-name">Daniel Ramos</span><span class="brand-sub">Bioengineering · Mentorship</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About me</a>
+      <a href="resources.html">Student Resources</a>
+      <a href="office-hours.html" class="active">Q&amp;A</a>
+      <a href="contact.html">Get Help</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap page-hero" style="padding-bottom:clamp(20px,3vw,30px)">
+    <p class="eyebrow">Office Hours · A new video every week</p>
+    <h1>Got a question?<br>I probably made a video about it.</h1>
+    <p class="lede">Every week I pick one real question from a student and answer it on camera — short, honest, and practical. No fluff, no gatekeeping. Got a question of your own? Drop it below and it might be next.</p>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="wrap section" style="padding-top:clamp(8px,2vw,18px)">
+    <div class="feature">
+      <a class="video-thumb" href="#" aria-label="Play this week's video">
+        <span class="label">youtube embed · 16:9</span>
+        <span class="play"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span>
+        <span class="dur">8:24</span>
+      </a>
+      <div>
+        <span class="week-badge"><span class="dot"></span> This week</span>
+        <div class="ep">Episode 12 · Feb 24, 2026</div>
+        <h2>"How do I email a professor to ask about doing research?"</h2>
+        <p>The exact three-sentence template I used to land my first lab position — what to say, what to skip, and why most cold emails never get a reply.</p>
+        <div class="chips"><span class="chip">Research</span><span class="chip outline">8 min</span></div>
+        <div class="ctas">
+          <a href="#" class="btn btn-primary">Watch the video <span class="arr">→</span></a>
+          <a href="resources.html#opportunities" class="textlink clay">See the email template <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASK -->
+  <section class="ask">
+    <div class="wrap section ask-inner">
+      <div>
+        <h2>What should I answer next?</h2>
+        <p>Stuck on something? Curious about how something works? Send it in — I read every question, and the ones that'll help the most students become episodes.</p>
+      </div>
+      <form class="ask-form" id="ask-form" novalidate>
+        <input type="text" name="question" placeholder="Type your question…" required aria-label="Your question">
+        <button type="submit" class="btn btn-primary">Send it in <span class="arr">→</span></button>
+        <div class="ask-sent" id="ask-sent"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Got it — thanks! Keep an eye out on Office Hours.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ARCHIVE -->
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">The archive</p>
+        <h2 class="serif">Past questions, answered</h2>
+        <p>Eleven episodes and counting. Filter by what you're working on.</p>
+      </div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="resumes">Resumes</button>
+      <button class="filter" data-filter="essays">Essays</button>
+      <button class="filter" data-filter="transfer">Transfer</button>
+      <button class="filter" data-filter="research">Research</button>
+      <button class="filter" data-filter="mindset">Mindset</button>
+    </div>
+
+    <div class="ep-grid" id="ep-grid">
+      <a class="episode" href="#" data-topic="resumes">
+        <span class="video-thumb"><span class="label">youtube embed</span><span class="play"><svg width="18" height="18" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span><span class="dur">6:10</span></span>
+        <div class="meta">EP 11 · FEB 17</div>
+        <h4>"What goes on a resume when you have 'no experience'?"</h4>
+        <div class="foot"><span class="chip">Resumes</span></div>
+      </a>
+      <a class="episode" href="#" data-topic="essays">
+        <span class="video-thumb"><span class="label">youtube embed</span><span class="play"><svg width="18" height="18" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span><span class="dur">7:42</span></span>
+        <div class="meta">EP 10 · FEB 10</div>
+        <h4>"How do I choose which scholarships are worth applying to?"</h4>
+        <div class="foot"><span class="chip">Essays</span></div>
+      </a>
+      <a class="episode" href="#" data-topic="transfer">
+        <span class="video-thumb"><span class="label">youtube embed</span><span class="play"><svg width="18" height="18" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span><span class="dur">9:05</span></span>
+        <div class="meta">EP 09 · FEB 03</div>
+        <h4>"Will my community college credits actually transfer?"</h4>
+        <div class="foot"><span class="chip">Transfer</span></div>
+      </a>
+      <a class="episode" href="#" data-topic="research">
+        <span class="video-thumb"><span class="label">youtube embed</span><span class="play"><svg width="18" height="18" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span><span class="dur">5:38</span></span>
+        <div class="meta">EP 08 · JAN 27</div>
+        <h4>"How do I find research that takes transfer students?"</h4>
+        <div class="foot"><span class="chip">Research</span></div>
+      </a>
+      <a class="episode" href="#" data-topic="mindset">
+        <span class="video-thumb"><span class="label">youtube embed</span><span class="play"><svg width="18" height="18" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span><span class="dur">6:51</span></span>
+        <div class="meta">EP 07 · JAN 20</div>
+        <h4>"I feel behind everyone else. Is it too late for me?"</h4>
+        <div class="foot"><span class="chip">Mindset</span></div>
+      </a>
+      <a class="episode" href="#" data-topic="research">
+        <span class="video-thumb"><span class="label">youtube embed</span><span class="play"><svg width="18" height="18" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span><span class="dur">7:16</span></span>
+        <div class="meta">EP 06 · JAN 13</div>
+        <h4>"What's the difference between an REU and an internship?"</h4>
+        <div class="foot"><span class="chip">Research</span></div>
+      </a>
+      <a class="episode" href="#" data-topic="essays">
+        <span class="video-thumb"><span class="label">youtube embed</span><span class="play"><svg width="18" height="18" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span><span class="dur">8:02</span></span>
+        <div class="meta">EP 05 · JAN 06</div>
+        <h4>"How do I ask a professor for a letter of recommendation?"</h4>
+        <div class="foot"><span class="chip">Essays</span></div>
+      </a>
+      <a class="episode" href="#" data-topic="transfer">
+        <span class="video-thumb"><span class="label">youtube embed</span><span class="play"><svg width="18" height="18" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span><span class="dur">10:21</span></span>
+        <div class="meta">EP 04 · DEC 16</div>
+        <h4>"FAFSA is overwhelming. Where do I even start?"</h4>
+        <div class="foot"><span class="chip">Transfer</span></div>
+      </a>
+      <a class="episode" href="#" data-topic="mindset">
+        <span class="video-thumb"><span class="label">youtube embed</span><span class="play"><svg width="18" height="18" viewBox="0 0 22 22" fill="currentColor"><path d="M6 4l12 7-12 7z"/></svg></span><span class="dur">5:54</span></span>
+        <div class="meta">EP 03 · DEC 09</div>
+        <h4>"How do you balance research, classes, and a job?"</h4>
+        <div class="foot"><span class="chip">Mindset</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SUBSCRIBE -->
+  <section class="wrap section" style="padding-top:0">
+    <div class="subscribe">
+      <div>
+        <p class="eyebrow" style="color:#aac2db">Never miss one</p>
+        <h2>A new question, every Tuesday.</h2>
+        <p>Subscribe on YouTube for the weekly video, or join the email list and I'll send it straight to your inbox — along with any new resources.</p>
+      </div>
+      <div class="ctas">
+        <a href="#" class="btn btn-yt"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M16.5 5.3a2 2 0 0 0-1.4-1.4C13.9 3.6 9 3.6 9 3.6s-4.9 0-6.1.3A2 2 0 0 0 1.5 5.3 21 21 0 0 0 1.2 9a21 21 0 0 0 .3 3.7 2 2 0 0 0 1.4 1.4c1.2.3 6.1.3 6.1.3s4.9 0 6.1-.3a2 2 0 0 0 1.4-1.4A21 21 0 0 0 16.8 9a21 21 0 0 0-.3-3.7zM7.4 11.3V6.7L11.3 9z"/></svg> Subscribe on YouTube</a>
+        <a href="contact.html" class="btn btn-outline-light">Join the email list</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">D</span>
+        <span><span class="brand-name">Daniel Ramos</span><span class="brand-sub">PhD Candidate, Bioengineering · Stanford</span></span>
+      </a>
+      <div class="footcols">
+        <div class="footcol"><h5>Students</h5><a href="resources.html#resume">Resume toolkit</a><a href="resources.html#essays">Scholarship lab</a><a href="resources.html#opportunities">Opportunities</a></div>
+        <div class="footcol"><h5>Site</h5><a href="office-hours.html">Q&amp;A</a><a href="about.html">About</a><a href="about.html#research">Research</a></div>
+        <div class="footcol"><h5>Connect</h5><a href="contact.html">Book 1:1 time</a><a href="contact.html">Email</a><a href="#">Google Scholar</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Daniel Ramos</span><span>Stanford, CA · Foothill College MESA</span></div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

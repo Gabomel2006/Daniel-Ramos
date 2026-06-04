@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources — Daniel Ramos</title>
+<meta name="description" content="Free, field-tested resources for community college and transfer students: resume toolkit, scholarship essay lab, transfer roadmaps, opportunities, and advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="styles.css">
+<!-- prefetch sibling pages so tab switches feel instant -->
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="about.html">
+<link rel="prefetch" href="office-hours.html">
+<link rel="prefetch" href="contact.html">
+<style>
+  /* anchor nav */
+  .anchor-nav{position:sticky;top:74px;z-index:40;background:rgba(247,243,236,.9);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .anchor-nav-inner{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+  .anchor-nav-inner::-webkit-scrollbar{display:none;}
+  .anchor-nav a{flex:0 0 auto;padding:15px 16px;font-size:14.5px;font-weight:500;
+    color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;
+    transition:color .15s,border-color .15s;}
+  .anchor-nav a:hover{color:var(--ink);}
+
+  /* start-here banner */
+  .starthere{background:var(--ink);color:#e7ecf2;border-radius:var(--r-lg);
+    padding:clamp(28px,4vw,44px);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;}
+  .starthere h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(24px,3.4vw,32px);
+    color:#fff;margin-bottom:10px;}
+  .starthere p{color:rgba(255,255,255,.7);margin:0;max-width:42em;}
+  .starthere .btn-primary{box-shadow:none;}
+
+  /* resource block */
+  .resblock{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center;
+    padding-block:clamp(46px,6vw,72px);border-top:1px solid var(--line);scroll-margin-top:130px;}
+  .resblock:first-of-type{border-top:none;}
+  .resblock.flip .res-media{order:-1;}
+  .res-eyebrow{font-family:"Newsreader",serif;font-style:italic;font-size:19px;color:var(--clay);margin-bottom:6px;}
+  .resblock h3{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(28px,4vw,40px);margin-bottom:16px;}
+  .resblock>div>p{color:var(--muted);font-size:17.5px;margin:0 0 24px;}
+  .checklist{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px;}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--ink-soft);}
+  .checklist .tick{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--clay-tint);
+    color:var(--clay-deep);display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .res-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* media: file list / preview */
+  .filelist{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:10px;box-shadow:var(--shadow-sm);}
+  .fileitem{display:flex;align-items:center;gap:14px;padding:16px 16px;border-radius:var(--r-md);
+    text-decoration:none;color:inherit;transition:background .14s;}
+  .fileitem:hover{background:var(--cream-deep);}
+  .fileitem+.fileitem{border-top:1px solid var(--line-soft);}
+  .file-ico{flex:0 0 42px;width:42px;height:42px;border-radius:10px;background:var(--clay-tint);
+    color:var(--clay-deep);display:flex;align-items:center;justify-content:center;
+    font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.02em;}
+  .file-meta .ft{font-weight:600;font-size:15.5px;}
+  .file-meta .fs{font-size:13px;color:var(--faint);margin-top:1px;}
+  .fileitem .dl{margin-left:auto;color:var(--faint);}
+  .fileitem:hover .dl{color:var(--clay);}
+
+  /* opportunities table */
+  .opp{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
+    box-shadow:var(--shadow-sm);}
+  .opp-row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
+    padding:18px 22px;text-decoration:none;color:inherit;transition:background .14s;}
+  .opp-row+.opp-row{border-top:1px solid var(--line-soft);}
+  .opp-row:hover{background:var(--cream-deep);}
+  .opp-row .ot{font-weight:600;font-size:16px;}
+  .opp-row .os{font-size:13.5px;color:var(--muted);margin-top:3px;}
+  .opp-due{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--clay-deep);
+    background:var(--clay-tint);padding:5px 11px;border-radius:6px;white-space:nowrap;font-weight:600;}
+
+  /* notes / blog */
+  .notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .note{display:block;text-decoration:none;color:inherit;padding:26px 24px;}
+  .note .meta{font-family:ui-monospace,monospace;font-size:12px;color:var(--clay);margin-bottom:12px;}
+  .note h4{font-family:"Newsreader",serif;font-weight:500;font-size:21px;line-height:1.25;margin-bottom:10px;}
+  .note p{color:var(--muted);font-size:14.5px;margin:0;}
+
+  @media (max-width:860px){
+    .resblock{grid-template-columns:1fr;}
+    .resblock.flip .res-media{order:0;}
+    .starthere{grid-template-columns:1fr;}
+    .notes-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav-inner" aria-label="Primary">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">D</span>
+      <span><span class="brand-name">Daniel Ramos</span><span class="brand-sub">Bioengineering · Mentorship</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About me</a>
+      <a href="resources.html" class="active">Student Resources</a>
+      <a href="office-hours.html">Q&amp;A</a>
+      <a href="contact.html">Get Help</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap page-hero">
+    <p class="eyebrow">For Students</p>
+    <h1>The student toolkit.<br>Free, and built from experience.</h1>
+    <p class="lede">Everything I share with my MESA students, in one place — the resume help, the essay feedback, the transfer maps, and the honest advice. Take what's useful. No sign-up, no catch.</p>
+  </section>
+
+  <div class="anchor-nav">
+    <div class="anchor-nav-inner">
+      <a href="#resume">Resume &amp; CV</a>
+      <a href="#essays">Scholarship Essays</a>
+      <a href="#system">Navigating the System</a>
+      <a href="#opportunities">Opportunities</a>
+      <a href="#notes">Notes &amp; Advice</a>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-top:clamp(32px,5vw,52px)">
+    <div class="starthere">
+      <div>
+        <h2>New here? Start with the 1:1.</h2>
+        <p>The fastest way to make progress is a 30-minute conversation. Bring a draft (or nothing at all) and we'll figure out your next concrete step together.</p>
+      </div>
+      <a href="contact.html" class="btn btn-primary">Book a 1:1 <span class="arr">→</span></a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- RESUME -->
+    <section class="resblock" id="resume">
+      <div>
+        <div class="res-eyebrow">i.</div>
+        <h3>Resume &amp; CV Toolkit</h3>
+        <p>The documents and the judgment to use them. Templates that pass automated screens, real before/after rewrites, and a checklist tuned for STEM transfer students with thin "experience" sections.</p>
+        <ul class="checklist">
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> One-page resume template built for research &amp; internship applications</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> Academic CV template (for REUs &amp; lab applications)</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> Three annotated before/after rewrites from real students</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> "Turn coursework &amp; jobs into bullets" worksheet</li>
+        </ul>
+        <div class="res-ctas">
+          <a href="#" class="btn btn-primary">Download toolkit <span class="arr">↓</span></a>
+          <a href="contact.html" class="btn btn-light">Get a resume review</a>
+        </div>
+      </div>
+      <div class="res-media">
+        <div class="filelist">
+          <a class="fileitem" href="#"><span class="file-ico">DOC</span><span class="file-meta"><span class="ft">STEM Resume Template</span><span class="fs">Google Docs · editable copy</span></span><span class="dl"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 2.5v9M5 8l4 4 4-4M3.5 15h11"/></svg></span></a>
+          <a class="fileitem" href="#"><span class="file-ico">TEX</span><span class="file-meta"><span class="ft">Academic CV Template</span><span class="fs">LaTeX + PDF · 2 pages</span></span><span class="dl"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 2.5v9M5 8l4 4 4-4M3.5 15h11"/></svg></span></a>
+          <a class="fileitem" href="#"><span class="file-ico">PDF</span><span class="file-meta"><span class="ft">Resume Checklist</span><span class="fs">PDF · 1 page · print &amp; tick</span></span><span class="dl"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 2.5v9M5 8l4 4 4-4M3.5 15h11"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESSAYS -->
+    <section class="resblock flip" id="essays">
+      <div>
+        <div class="res-eyebrow">ii.</div>
+        <h3>Scholarship Essay Lab</h3>
+        <p>Most scholarship advice is vague. This isn't. A prompt library, annotated essays that actually won, and a draft-feedback workflow you can run on your own — or with me.</p>
+        <ul class="checklist">
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> 40+ common prompts grouped by what they're really asking</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> Four annotated winning essays (with the why-it-worked notes)</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> The "story spine" outline I use with every student</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> A self-edit pass checklist before you hit submit</li>
+        </ul>
+        <div class="res-ctas">
+          <a href="#" class="btn btn-primary">Open the lab <span class="arr">→</span></a>
+          <a href="contact.html" class="btn btn-light">Get an essay read</a>
+        </div>
+      </div>
+      <div class="res-media">
+        <div class="ph" style="aspect-ratio:4/3"><span>essay-lab preview</span></div>
+      </div>
+    </section>
+
+    <!-- SYSTEM -->
+    <section class="resblock" id="system">
+      <div>
+        <div class="res-eyebrow">iii.</div>
+        <h3>Navigating the System</h3>
+        <p>The hidden curriculum nobody hands you: how transfer actually works, when to file what, and how to talk to advisors so they fight for you instead of filing you.</p>
+        <ul class="checklist">
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> Two-year transfer roadmap (CC → four-year STEM)</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> Financial aid &amp; FAFSA timeline with deadlines that matter</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> Email scripts for advisors, professors, and admissions</li>
+          <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.5l2.5 2.5 4.5-5"/></svg></span> Glossary: ASSIST, IGETC, articulation, and other gatekeeping words</li>
+        </ul>
+        <div class="res-ctas">
+          <a href="#" class="btn btn-primary">View the roadmaps <span class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="res-media">
+        <div class="ph" style="aspect-ratio:4/3"><span>transfer roadmap</span></div>
+      </div>
+    </section>
+
+    <!-- OPPORTUNITIES -->
+    <section class="resblock flip" id="opportunities">
+      <div>
+        <div class="res-eyebrow">iv.</div>
+        <h3>Opportunities Board</h3>
+        <p>Curated research programs, REUs, and internships that actually take community college and transfer students — with the deadline, the stipend, and who to email. Updated weekly.</p>
+        <div class="res-ctas">
+          <a href="#" class="btn btn-primary">See all openings <span class="arr">→</span></a>
+          <a href="contact.html" class="btn btn-light">Suggest one</a>
+        </div>
+      </div>
+      <div class="res-media">
+        <div class="opp">
+          <a class="opp-row" href="#"><span><span class="ot">Stanford SURF — Bioengineering</span><span class="os">Paid · 10 weeks · open to transfers</span></span><span class="opp-due">Due Feb 14</span></a>
+          <a class="opp-row" href="#"><span><span class="ot">NSF REU — Biomaterials</span><span class="os">Stipend + housing · sophomore+</span></span><span class="opp-due">Due Mar 1</span></a>
+          <a class="opp-row" href="#"><span><span class="ot">UC LEADS Scholars Program</span><span class="os">2-year · research + grad prep</span></span><span class="opp-due">Rolling</span></a>
+          <a class="opp-row" href="#"><span><span class="ot">Genentech Futurelab Internship</span><span class="os">Paid · industry lab experience</span></span><span class="opp-due">Due Apr 5</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="resblock" id="notes" style="display:block;border-top:1px solid var(--line);">
+      <div class="section-head" style="margin-top:8px;">
+        <div>
+          <div class="res-eyebrow">v.</div>
+          <h3 style="margin-bottom:6px;">Notes &amp; Advice</h3>
+          <p style="color:var(--muted);max-width:42em;margin:0;">Short, honest posts on getting into research, surviving the grind, and the things I learned the hard way.</p>
+        </div>
+        <a href="#" class="textlink clay">All posts <span class="arr">→</span></a>
+      </div>
+      <div class="notes-grid">
+        <a class="note card hover-lift" href="#">
+          <div class="meta">JAN 2026 · 5 min</div>
+          <h4>How to email a professor for a lab spot</h4>
+          <p>The three-sentence template that got me my first research position — and why most cold emails fail.</p>
+        </a>
+        <a class="note card hover-lift" href="#">
+          <div class="meta">DEC 2025 · 7 min</div>
+          <h4>What I wish I knew before transferring</h4>
+          <p>The credits that didn't count, the deadlines I almost missed, and the advisor conversation that changed everything.</p>
+        </a>
+        <a class="note card hover-lift" href="#">
+          <div class="meta">NOV 2025 · 4 min</div>
+          <h4>Impostor syndrome at a place like Stanford</h4>
+          <p>You belong here. Here's the reframe that helped me stop comparing my chapter one to someone else's chapter ten.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- CTA -->
+  <section class="mission" style="margin-top:clamp(20px,4vw,40px)">
+    <div class="wrap section" style="text-align:center;">
+      <p class="eyebrow center">Still stuck?</p>
+      <h2 class="serif" style="font-size:clamp(28px,4.4vw,42px);max-width:18em;margin:0 auto 26px;">There's no question too small. Bring it to a 1:1 and we'll sort it out.</h2>
+      <a href="contact.html" class="btn btn-primary">Book a 1:1 <span class="arr">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">D</span>
+        <span><span class="brand-name">Daniel Ramos</span><span class="brand-sub">PhD Candidate, Bioengineering · Stanford</span></span>
+      </a>
+      <div class="footcols">
+        <div class="footcol"><h5>Students</h5><a href="resources.html#resume">Resume toolkit</a><a href="resources.html#essays">Scholarship lab</a><a href="resources.html#opportunities">Opportunities</a></div>
+        <div class="footcol"><h5>Site</h5><a href="office-hours.html">Q&amp;A</a><a href="about.html">About</a><a href="about.html#research">Research</a></div>
+        <div class="footcol"><h5>Connect</h5><a href="contact.html">Book 1:1 time</a><a href="contact.html">Email</a><a href="#">Google Scholar</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Daniel Ramos</span><span>Stanford, CA · Foothill College MESA</span></div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

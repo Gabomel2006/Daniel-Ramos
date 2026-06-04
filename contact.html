@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Help &amp; Book a 1:1 — Daniel Ramos</title>
+<meta name="description" content="Most answers are already on the site — search first, and book a free 1:1 with Daniel Ramos only when what you need isn't here yet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="styles.css">
+<!-- prefetch sibling pages so tab switches feel instant -->
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="about.html">
+<link rel="prefetch" href="resources.html">
+<link rel="prefetch" href="office-hours.html">
+<style>
+  /* ---- search hero ---- */
+  .gate-hero{padding-block:clamp(48px,7vw,80px) clamp(20px,3vw,30px);}
+  .searchbox{position:relative;max-width:680px;margin-top:30px;}
+  .searchbox svg.mag{position:absolute;left:22px;top:50%;transform:translateY(-50%);color:var(--clay);pointer-events:none;}
+  .searchbox input{width:100%;padding:20px 24px 20px 58px;border:1.5px solid var(--clay-soft);
+    border-radius:6px;background:var(--card);font-family:inherit;font-size:18px;color:var(--ink);
+    box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s;}
+  .searchbox input::placeholder{color:var(--faint);}
+  .searchbox input:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 4px rgba(31,64,97,.15);}
+  .searchhint{margin:14px 2px 0;font-size:14px;color:var(--faint);display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .searchhint b{color:var(--muted);font-weight:600;}
+  .qpill{border:1px solid var(--line);background:var(--card);color:var(--muted);
+    padding:5px 12px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;
+    font-family:inherit;transition:all .14s;}
+  .qpill:hover{border-color:var(--clay);color:var(--clay);}
+
+  /* ---- faq list ---- */
+  .faq-wrap{padding-top:clamp(28px,4vw,40px);}
+  .faq-count{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--faint);margin-bottom:18px;}
+  .faq-list{display:grid;gap:12px;}
+  .faq-item{display:flex;align-items:center;gap:20px;justify-content:space-between;
+    padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+    text-decoration:none;color:inherit;transition:transform .14s,box-shadow .2s,border-color .15s;}
+  .faq-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--clay-soft);}
+  .faq-q{font-family:"Newsreader",serif;font-size:19px;line-height:1.3;font-weight:500;}
+  .faq-r{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .faq-where{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+    padding:5px 11px;border-radius:6px;white-space:nowrap;}
+  .faq-where.video{background:var(--clay-tint);color:var(--clay-deep);}
+  .faq-where.doc{background:var(--cream-deep);color:var(--muted);}
+  .faq-item .arr{color:var(--clay);font-size:18px;transition:transform .15s;}
+  .faq-item:hover .arr{transform:translateX(4px);}
+
+  /* ---- empty / not found ---- */
+  .faq-empty{display:none;margin-top:14px;padding:clamp(26px,4vw,38px);text-align:center;
+    border:1.5px dashed var(--clay-soft);border-radius:var(--r-lg);background:var(--clay-tint);}
+  .faq-empty.show{display:block;}
+  .faq-empty h3{font-family:"Newsreader",serif;font-weight:500;font-size:24px;margin-bottom:8px;}
+  .faq-empty p{color:var(--ink-soft);max-width:34em;margin:0 auto 20px;}
+  .faq-empty .q{color:var(--clay-deep);font-style:italic;}
+
+  /* ---- book gate band ---- */
+  .gate{background:var(--ink);color:#e7ecf2;}
+  .gate-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,64px);align-items:center;}
+  .gate h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(28px,3.8vw,40px);
+    color:#fff;line-height:1.1;margin-bottom:16px;}
+  .gate .lede{color:rgba(255,255,255,.72);max-width:34em;margin-bottom:26px;}
+  .gate-when{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:14px;}
+  .gate-when li{display:flex;gap:13px;align-items:flex-start;font-size:15.5px;color:rgba(255,255,255,.86);}
+  .gate-when .ck{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--clay);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .gate-card{background:var(--card);border-radius:var(--r-lg);padding:clamp(26px,3.5vw,36px);color:var(--ink);
+    box-shadow:var(--shadow-lg);}
+  .gate-card .pre{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--clay);
+    font-weight:700;margin-bottom:10px;}
+  .gate-card h3{font-family:"Newsreader",serif;font-weight:500;font-size:26px;margin-bottom:6px;}
+  .gate-card p{color:var(--muted);font-size:15px;margin:0 0 22px;}
+  .gate-card .btn{width:100%;justify-content:center;}
+  .gate-card .small{display:block;text-align:center;margin-top:16px;font-size:14px;color:var(--faint);}
+  .gate-card .small a{color:var(--clay);font-weight:600;text-decoration:none;}
+  .free-tag{display:inline-flex;align-items:center;gap:7px;background:var(--clay-tint);color:var(--clay-deep);
+    font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:6px;margin-bottom:18px;}
+
+  /* ---- secondary: note + info ---- */
+  .more-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,56px);align-items:start;}
+  .form-card{padding:clamp(28px,4vw,40px);}
+  .form-card h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(22px,2.6vw,28px);margin-bottom:6px;}
+  .form-card .sub{color:var(--muted);margin:0 0 24px;font-size:15.5px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft);margin-bottom:7px;}
+  .field .req{color:var(--clay);}
+  .field input,.field textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:10px;
+    background:var(--cream);font-family:inherit;font-size:15.5px;color:var(--ink);
+    transition:border-color .15s,box-shadow .15s,background .15s;}
+  .field textarea{resize:vertical;min-height:110px;}
+  .field input::placeholder,.field textarea::placeholder{color:var(--faint);}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--clay);background:var(--card);
+    box-shadow:0 0 0 3px rgba(31,64,97,.13);}
+  .field.invalid input,.field.invalid textarea{border-color:#cf5b3a;background:#fdf2ed;}
+  .field .err{display:none;color:#b34a2a;font-size:13px;margin-top:6px;}
+  .field.invalid .err{display:block;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .form-actions{display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap;}
+  .form-note{font-size:13px;color:var(--faint);}
+  .success{display:none;padding:clamp(32px,4vw,48px);text-align:center;}
+  .success .ico{width:64px;height:64px;border-radius:50%;background:var(--clay-tint);color:var(--clay-deep);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+  .success h2{font-family:"Newsreader",serif;font-weight:500;font-size:30px;margin-bottom:10px;}
+  .success p{color:var(--muted);max-width:30em;margin:0 auto 22px;}
+
+  .side-card{padding:26px 26px;}
+  .side-card+.side-card{margin-top:20px;}
+  .side-card h3{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--clay);
+    font-weight:600;margin-bottom:18px;}
+  .info-row{display:flex;align-items:center;gap:13px;padding:13px 0;text-decoration:none;color:inherit;}
+  .info-row+.info-row{border-top:1px solid var(--line-soft);}
+  .info-row .ii{flex:0 0 40px;width:40px;height:40px;border-radius:10px;background:var(--clay-tint);
+    color:var(--clay-deep);display:flex;align-items:center;justify-content:center;}
+  .info-row .k{font-size:12.5px;color:var(--faint);}
+  .info-row .v{font-weight:600;font-size:15px;}
+  .info-row:hover .v{color:var(--clay);}
+  .hours{display:flex;justify-content:space-between;padding:9px 0;font-size:14.5px;}
+  .hours+.hours{border-top:1px solid var(--line-soft);}
+  .hours .d{color:var(--ink-soft);font-weight:500;}
+  .hours .t{color:var(--muted);font-family:ui-monospace,monospace;font-size:13px;}
+
+  @media (max-width:860px){
+    .gate-inner{grid-template-columns:1fr;}
+    .more-grid{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .faq-item{flex-direction:column;align-items:flex-start;gap:12px;}
+    .faq-r{flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav-inner" aria-label="Primary">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">D</span>
+      <span><span class="brand-name">Daniel Ramos</span><span class="brand-sub">Bioengineering · Mentorship</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About me</a>
+      <a href="resources.html">Student Resources</a>
+      <a href="office-hours.html">Q&amp;A</a>
+      <a href="contact.html" class="active">Get Help</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- SEARCH GATE HERO -->
+  <section class="wrap gate-hero" data-screen-label="Get Help">
+    <p class="eyebrow">Get Help · Start here</p>
+    <h1 class="page-hero" style="padding:0;margin:0 0 18px;font-family:'Newsreader',serif;font-weight:500;font-size:clamp(38px,5.6vw,60px);line-height:1.05;">Got a question? Search first.</h1>
+    <p class="lede">There's a good chance I've already answered it — in a weekly video or in the toolkit. Type what you're stuck on and I'll point you straight to it. If it's genuinely not here, that's exactly when to book a 1:1.</p>
+    <div class="searchbox">
+      <svg class="mag" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5l4 4" stroke-linecap="round"/></svg>
+      <input id="faq-input" type="text" autocomplete="off" placeholder="e.g. how do I email a professor about research?" aria-label="Search answers">
+    </div>
+    <div class="searchhint">
+      <b>Try:</b>
+      <button class="qpill" type="button">resume with no experience</button>
+      <button class="qpill" type="button">which scholarships</button>
+      <button class="qpill" type="button">will my credits transfer</button>
+      <button class="qpill" type="button">letter of recommendation</button>
+    </div>
+  </section>
+
+  <!-- FAQ RESULTS -->
+  <section class="wrap faq-wrap" style="padding-bottom:clamp(40px,6vw,64px)">
+    <div class="faq-count" id="faq-count">10 answers</div>
+    <div class="faq-list" id="faq-list">
+
+      <a class="faq-item" href="office-hours.html" data-q="email professor research lab cold email reach out position outreach">
+        <span class="faq-q">"How do I email a professor to ask about research?"</span>
+        <span class="faq-r"><span class="faq-where video">▶ Video · EP 12</span><span class="faq-where doc">Toolkit</span><span class="arr">→</span></span>
+      </a>
+
+      <a class="faq-item" href="resources.html#resume" data-q="resume cv no experience blank empty work history first job what to put fill">
+        <span class="faq-q">"What do I put on a resume with no experience?"</span>
+        <span class="faq-r"><span class="faq-where video">▶ Video · EP 11</span><span class="faq-where doc">Toolkit</span><span class="arr">→</span></span>
+      </a>
+
+      <a class="faq-item" href="resources.html#essays" data-q="scholarship scholarships which worth applying choose pick apply money funding">
+        <span class="faq-q">"How do I choose which scholarships are worth applying to?"</span>
+        <span class="faq-r"><span class="faq-where video">▶ Video · EP 10</span><span class="faq-where doc">Toolkit</span><span class="arr">→</span></span>
+      </a>
+
+      <a class="faq-item" href="resources.html#system" data-q="credits transfer community college articulation will my credits count units assist">
+        <span class="faq-q">"Will my community college credits actually transfer?"</span>
+        <span class="faq-r"><span class="faq-where video">▶ Video · EP 09</span><span class="faq-where doc">Roadmap</span><span class="arr">→</span></span>
+      </a>
+
+      <a class="faq-item" href="resources.html#opportunities" data-q="research transfer students find program reu lab opportunities undergraduate apply">
+        <span class="faq-q">"How do I find research that takes transfer students?"</span>
+        <span class="faq-r"><span class="faq-where video">▶ Video · EP 08</span><span class="faq-where doc">Board</span><span class="arr">→</span></span>
+      </a>
+
+      <a class="faq-item" href="office-hours.html" data-q="behind late too late everyone else mindset imposter catch up older nontraditional">
+        <span class="faq-q">"I feel behind everyone else. Is it too late for me?"</span>
+        <span class="faq-r"><span class="faq-where video">▶ Video · EP 07</span><span class="arr">→</span></span>
+      </a>
+
+      <a class="faq-item" href="office-hours.html" data-q="reu internship difference research summer program paid which between vs">
+        <span class="faq-q">"What's the difference between an REU and an internship?"</span>
+        <span class="faq-r"><span class="faq-where video">▶ Video · EP 06</span><span class="arr">→</span></span>
+      </a>
+
+      <a class="faq-item" href="resources.html#essays" data-q="letter recommendation rec professor ask request reference how to email lor">
+        <span class="faq-q">"How do I ask a professor for a letter of recommendation?"</span>
+        <span class="faq-r"><span class="faq-where video">▶ Video · EP 05</span><span class="faq-where doc">Toolkit</span><span class="arr">→</span></span>
+      </a>
+
+      <a class="faq-item" href="resources.html#system" data-q="fafsa financial aid overwhelming where start money apply form deadline grants">
+        <span class="faq-q">"FAFSA is overwhelming. Where do I even start?"</span>
+        <span class="faq-r"><span class="faq-where video">▶ Video · EP 04</span><span class="faq-where doc">Roadmap</span><span class="arr">→</span></span>
+      </a>
+
+      <a class="faq-item" href="office-hours.html" data-q="balance research classes job time management work school schedule burnout">
+        <span class="faq-q">"How do you balance research, classes, and a job?"</span>
+        <span class="faq-r"><span class="faq-where video">▶ Video · EP 03</span><span class="arr">→</span></span>
+      </a>
+
+    </div>
+
+    <!-- NOT FOUND → book -->
+    <div class="faq-empty" id="faq-empty">
+      <h3>Nothing on the site covers <span class="q" id="faq-empty-q">that</span> yet.</h3>
+      <p>That's genuinely the right time to book — let's talk it through one-on-one, and it might just become next week's video.</p>
+      <a href="#book" class="btn btn-primary">Book a 1:1 about this <span class="arr">→</span></a>
+    </div>
+  </section>
+
+  <!-- BOOK GATE -->
+  <section class="gate" id="book">
+    <div class="wrap section gate-inner">
+      <div>
+        <span class="free-tag">Free · students always welcome</span>
+        <h2>Book a 1:1 when it's not already here.</h2>
+        <p class="lede">I keep these slots open for the things a video can't cover. If you've checked the toolkit and the Q&amp;A and still feel stuck, grab a time — that's exactly what they're for.</p>
+        <ul class="gate-when">
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l3 3 5-6.5"/></svg></span><span>You want eyes on a <b>near-final</b> essay, resume, or application.</span></li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l3 3 5-6.5"/></svg></span><span>You're weighing a real decision — which offer, which path, what next.</span></li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l3 3 5-6.5"/></svg></span><span>You searched above and the answer you need simply isn't on the site.</span></li>
+        </ul>
+      </div>
+      <div class="gate-card">
+        <div class="pre">30 minutes · in person or video</div>
+        <h3>Grab a slot</h3>
+        <p>Pick a time that works on my calendar. Bring a draft, a question, or nothing at all.</p>
+        <!-- TODO: replace with your real Calendly URL -->
+        <a href="https://calendly.com/danielramos/1-1" target="_blank" rel="noopener" class="btn btn-primary">Open my calendar <span class="arr">→</span></a>
+        <span class="small">Prefer to write it out? <a href="#note">Send a note instead</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECONDARY: note + info -->
+  <section class="wrap section" id="note">
+    <div class="more-grid">
+      <div>
+        <div class="card form-card" id="contact-card">
+          <h2>Or send a quick note</h2>
+          <p class="sub">No calendar pressure — tell me where you're at and I'll reply within a couple of days. If it's a common one, you might see it answered in a video.</p>
+          <form id="contact-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Name <span class="req">*</span></label>
+                <input id="name" name="name" type="text" placeholder="Your name" required>
+                <span class="err">Please enter your name.</span>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req">*</span></label>
+                <input id="email" name="email" type="email" placeholder="you@school.edu" required>
+                <span class="err">Please enter a valid email.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">What's on your mind? <span class="req">*</span></label>
+              <textarea id="message" name="message" placeholder="Tell me a little about where you're at and what would help…" required></textarea>
+              <span class="err">Please add a short message.</span>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Send note <span class="arr">→</span></button>
+              <span class="form-note">Free · no sign-up · students always welcome</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card success" id="contact-success">
+          <div class="ico"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5l5 5 11-12"/></svg></div>
+          <h2>Got it, <span data-name>there</span>!</h2>
+          <p>Thanks for reaching out. I'll get back to you within a couple of days. In the meantime, the toolkit has plenty to dig into.</p>
+          <a href="resources.html" class="btn btn-light">Browse the student resources <span class="arr">→</span></a>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card side-card">
+          <h3>How it works</h3>
+          <ul class="gate-when" style="gap:16px;">
+            <li style="color:var(--ink-soft);"><span class="ck">1</span><span>Search above — most questions are already answered for free.</span></li>
+            <li style="color:var(--ink-soft);"><span class="ck">2</span><span>Still stuck? Grab a 30-min slot or send a note.</span></li>
+            <li style="color:var(--ink-soft);"><span class="ck">3</span><span>You leave with one concrete next step — and the templates to do it.</span></li>
+          </ul>
+        </div>
+
+        <div class="card side-card">
+          <h3>Reach me directly</h3>
+          <a class="info-row" href="mailto:daniel@example.edu">
+            <span class="ii"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="13" height="11" rx="2"/><path d="M3 5l6 4 6-4"/></svg></span>
+            <span><span class="k">Email</span><br><span class="v">daniel@example.edu</span></span>
+          </a>
+          <a class="info-row" href="#">
+            <span class="ii"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="6.5"/><path d="M2.5 9h13M9 2.5c2 2 2 11 0 13M9 2.5c-2 2-2 11 0 13"/></svg></span>
+            <span><span class="k">Scholar</span><br><span class="v">Google Scholar profile</span></span>
+          </a>
+          <a class="info-row" href="#">
+            <span class="ii"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="13" height="13" rx="2"/><path d="M6 8v4M6 5.5v.01M10 12V9.5a1.5 1.5 0 0 1 3 0V12"/></svg></span>
+            <span><span class="k">LinkedIn</span><br><span class="v">in/danielramos</span></span>
+          </a>
+        </div>
+
+        <div class="card side-card">
+          <h3>MESA office hours</h3>
+          <div class="hours"><span class="d">Tuesday</span><span class="t">2:00 – 4:00 PM</span></div>
+          <div class="hours"><span class="d">Thursday</span><span class="t">1:00 – 3:00 PM</span></div>
+          <div class="hours"><span class="d">By appointment</span><span class="t">most weekdays</span></div>
+          <p style="font-size:13.5px;color:var(--faint);margin:16px 0 0;">Foothill College · MESA Center. Drop-ins welcome during posted hours.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">D</span>
+        <span><span class="brand-name">Daniel Ramos</span><span class="brand-sub">PhD Candidate, Bioengineering · Stanford</span></span>
+      </a>
+      <div class="footcols">
+        <div class="footcol"><h5>Students</h5><a href="resources.html#resume">Resume toolkit</a><a href="resources.html#essays">Scholarship lab</a><a href="resources.html#opportunities">Opportunities</a></div>
+        <div class="footcol"><h5>Site</h5><a href="office-hours.html">Q&amp;A</a><a href="about.html">About</a><a href="about.html#research">Research</a></div>
+        <div class="footcol"><h5>Connect</h5><a href="contact.html">Book 1:1 time</a><a href="mailto:daniel@example.edu">Email</a><a href="#">Google Scholar</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Daniel Ramos</span><span>Stanford, CA · Foothill College MESA</span></div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

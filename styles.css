@@ -1,0 +1,187 @@
+/* ======================================================================
+   Daniel Ramos — Warm Mentor design system
+   Shared across index / resources / about / contact
+   ====================================================================== */
+
+:root{
+  /* Cool, restrained academic palette. Variable names preserved from the
+     original warm theme so every page cascades; only the values changed. */
+  --ink:#1b212b;          /* cool near-black ink */
+  --ink-soft:#39414e;
+  --muted:#5a6473;
+  --faint:#8b94a3;
+  --cream:#f4f6f9;         /* cool paper */
+  --cream-deep:#e9edf2;
+  --card:#ffffff;          /* crisp white cards */
+  --clay:#1f4061;          /* deep academic navy = primary accent */
+  --clay-deep:#142f4c;
+  --clay-soft:#c0cfde;
+  --clay-tint:#e8eef5;
+  --line:#e1e5ec;
+  --line-soft:#eef1f5;
+  --shadow-sm:0 1px 3px rgba(20,30,46,.06),0 4px 14px rgba(20,30,46,.05);
+  --shadow-md:0 12px 30px rgba(20,30,46,.10);
+  --shadow-lg:0 22px 56px rgba(20,30,46,.13);
+  --wrap:1180px;
+  --pad:clamp(22px,5vw,64px);
+  --r-lg:10px;
+  --r-md:7px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+/* Tab switches are instant — no cross-fade. */
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+  font-size:17px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.serif{font-family:"Newsreader",Georgia,serif;}
+a{color:inherit;}
+img{max-width:100%;display:block;}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad);}
+.section{padding-block:clamp(56px,8vw,92px);}
+
+/* ---------- type helpers ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--clay);margin:0 0 22px;
+}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--clay);}
+.eyebrow.center{justify-content:center;}
+h1,h2,h3,h4{margin:0;letter-spacing:-0.02em;text-wrap:balance;}
+.display{font-family:"Newsreader",serif;font-weight:500;line-height:1.04;}
+.display em{font-style:italic;color:var(--clay);}
+.lede{font-size:clamp(18px,2vw,20px);line-height:1.6;color:var(--muted);max-width:34em;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:14px 24px;border-radius:6px;
+  font-size:15.5px;font-weight:600;text-decoration:none;cursor:pointer;
+  border:none;font-family:inherit;white-space:nowrap;
+  transition:transform .14s ease,box-shadow .18s ease,background .15s,color .15s;
+}
+.btn .arr{transition:transform .15s;}
+.btn:hover .arr{transform:translateX(4px);}
+.btn-primary{background:var(--clay);color:#fff;box-shadow:0 4px 14px rgba(31,64,97,.22);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(31,64,97,.30);background:var(--clay-deep);}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+.btn-ghost:hover{background:var(--ink);color:var(--cream);}
+.btn-light{background:var(--card);color:var(--ink);border:1.5px solid var(--line);}
+.btn-light:hover{border-color:var(--ink);transform:translateY(-2px);}
+
+.textlink{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:600;
+  text-decoration:none;font-size:15px;}
+.textlink .arr{transition:transform .15s;}
+.textlink:hover .arr{transform:translateX(4px);}
+.textlink.clay{color:var(--clay);}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,246,249,.85);
+  backdrop-filter:saturate(130%) blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.nav.scrolled{border-color:var(--line);box-shadow:0 1px 0 rgba(20,30,46,.02),0 6px 20px rgba(20,30,46,.05);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;
+  height:74px;max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad);}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.brand-mark{width:40px;height:40px;border-radius:7px;background:var(--clay);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Newsreader",serif;font-size:21px;font-weight:600;flex-shrink:0;}
+.brand-name{display:block;font-weight:600;font-size:17px;letter-spacing:-0.01em;line-height:1.1;}
+.brand-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:1px;}
+.navlinks{display:flex;gap:32px;align-items:center;}
+.navlinks a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink);
+  opacity:.74;position:relative;display:inline-block;
+  transition:opacity .15s,color .15s;}
+.navlinks a:hover{opacity:1;}
+@media (prefers-reduced-motion:reduce){
+  .navlinks a{transition:opacity .15s,color .15s;}
+}
+.navlinks a.active{opacity:1;color:var(--clay);}
+.navlinks a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;
+  background:var(--clay);border-radius:2px;}
+.nav-cta{background:var(--ink);color:var(--cream)!important;padding:10px 18px;border-radius:6px;
+  opacity:1!important;font-weight:600;transition:background .15s,transform .14s;}
+.nav-cta:hover{background:var(--clay);transform:translateY(-1px);}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;color:var(--ink);}
+
+/* ---------- placeholder ---------- */
+.ph{
+  background:repeating-linear-gradient(45deg,#e7ebf0 0 11px,#dee3ea 11px 22px);
+  border:1px solid var(--line);border-radius:var(--r-md);
+  display:flex;align-items:center;justify-content:center;color:#8b94a3;
+}
+.ph span{font-family:ui-monospace,Menlo,monospace;font-size:12px;
+  background:rgba(255,255,255,.9);padding:5px 11px;border-radius:6px;}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);}
+.hover-lift{transition:transform .16s ease,box-shadow .22s ease;}
+.hover-lift:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+
+/* ---------- section head ---------- */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  margin-bottom:38px;flex-wrap:wrap;}
+.section-head h2{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(30px,4vw,40px);}
+.section-head p{color:var(--muted);margin:8px 0 0;max-width:40em;}
+
+/* ---------- footer ---------- */
+.footer{background:var(--ink);color:#e9e0d4;}
+.footer-inner{max-width:var(--wrap);margin:0 auto;padding:56px var(--pad) 42px;}
+.footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;
+  padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.13);}
+.footer .brand-name{color:#fff;}
+.footer .brand-sub{color:rgba(255,255,255,.55);}
+.footer .brand-mark{background:var(--clay);}
+.footcols{display:flex;gap:clamp(32px,6vw,72px);flex-wrap:wrap;}
+.footcol h5{font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+  color:rgba(255,255,255,.5);margin:0 0 15px;font-weight:600;}
+.footcol a{display:block;color:#e9e0d4;text-decoration:none;font-size:15px;margin-bottom:11px;
+  opacity:.85;transition:opacity .15s,color .15s;}
+.footcol a:hover{opacity:1;color:#fff;}
+.foot-bottom{padding-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:13.5px;color:rgba(255,255,255,.5);}
+
+/* ---------- page hero (sub-pages) ---------- */
+.page-hero{padding-block:clamp(48px,7vw,80px) clamp(36px,5vw,56px);}
+.page-hero h1{font-family:"Newsreader",serif;font-weight:500;
+  font-size:clamp(40px,6vw,64px);line-height:1.04;margin-bottom:20px;}
+.page-hero .lede{font-size:clamp(18px,2.2vw,21px);}
+
+/* ---------- chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:5px;
+  background:var(--clay-tint);color:var(--clay-deep);font-size:13px;font-weight:600;}
+.chip.outline{background:transparent;border:1px solid var(--line);color:var(--muted);}
+
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.03em;}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .navlinks{display:none;}
+  .nav-toggle{display:flex;}
+  .navlinks.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;
+    gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:8px var(--pad) 20px;}
+  .navlinks.open a{padding:13px 0;border-bottom:1px solid var(--line-soft);opacity:.9;width:100%;}
+  .navlinks.open a.active::after{display:none;}
+  .navlinks.open .nav-cta{margin-top:14px;text-align:center;justify-content:center;display:flex;}
+}
+
+/* entrance — transform-only so content is always visible even if the
+   animation is paused (e.g. offscreen iframe); opacity never drops below 1 */
+@media (prefers-reduced-motion:no-preference){
+  .reveal{animation:rise .3s cubic-bezier(.2,.7,.3,1) both;}
+  @keyframes rise{from{transform:translateY(8px);}to{transform:none;}}
+}
